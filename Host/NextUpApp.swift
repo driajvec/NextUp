@@ -149,13 +149,12 @@ struct PanelView: View {
 
     private var settings: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Picker("Open items in", selection: $library.openTarget) {
-                ForEach(NextUpLibrary.OpenTarget.allCases) { Text($0.label).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            .font(.caption)
+            Toggle("Open in Plex app (restarts Plex)", isOn: Binding(
+                get: { library.openTarget == .app },
+                set: { library.openTarget = $0 ? .app : .web }))
+                .font(.caption)
             if library.openTarget == .app {
-                Text("Plex restarts on the title you click. While Plex is playing, titles open in Plex Web instead so nothing is interrupted.")
+                Text("Plex quits and reopens on the title you click. While Plex is playing, titles open in Plex Web instead so nothing is interrupted.")
                     .font(.caption2).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

@@ -12,7 +12,6 @@ final class NextUpLibrary: ObservableObject {
         case web, app
         var id: String { rawValue }
         var label: String { self == .web ? "Plex Web" : "Plex app" }
-        static var `default`: OpenTarget { PlexApp.location == nil ? .web : .app }
     }
 
     @Published private(set) var signedIn = false
@@ -31,7 +30,7 @@ final class NextUpLibrary: ObservableObject {
     @Published private(set) var pinCode: String?
     @Published private(set) var signInStatus: String?
 
-    @Published var openTarget: OpenTarget = OpenTarget(rawValue: UserDefaults.standard.string(forKey: "openTarget") ?? "") ?? .default {
+    @Published var openTarget: OpenTarget = OpenTarget(rawValue: UserDefaults.standard.string(forKey: "openTarget") ?? "") ?? .web {
         didSet { UserDefaults.standard.set(openTarget.rawValue, forKey: "openTarget") }
     }
 

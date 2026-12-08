@@ -13,7 +13,8 @@ NextUp is an independent project. It isn't made by, affiliated with or endorsed 
 - It finds your server through your Plex account and uses its local address when it can, then a remote address, then Plex's relay.
 - Every 10 minutes, on wake, and when you click refresh, it fetches Continue Watching and Recently Added (movies and TV), saves small posters to `~/Library/Application Support/NextUp`, and tells the widget to update.
 - The widget reads only that folder. It has no network access and never sees the token.
-- Clicking a poster opens the title in Plex Web. You can pick the Plex app instead in the menu bar panel, but the Plex app has no way to open a specific title, so it opens to its home screen.
+- Clicking a poster opens the title in Plex Web.
+- Optionally, turn on **Open in Plex app (restarts Plex)** in the menu bar panel to open titles in the Plex Mac app instead. The Plex app has no link format for a single title, so NextUp quits Plex and starts it again on that title (using the app's `--url` launch option). It never does this while Plex is playing something; then the title opens in Plex Web instead, so playback isn't interrupted.
 
 The widget comes in small, medium, large and extra large.
 
