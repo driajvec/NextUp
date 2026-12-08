@@ -155,8 +155,13 @@ struct PanelView: View {
             .pickerStyle(.segmented)
             .font(.caption)
             if library.openTarget == .app {
-                Text("The Plex app opens to its home screen; it can't jump to one title.")
+                Text("Plex restarts on the title you click. While Plex is playing, titles open in Plex Web instead so nothing is interrupted.")
                     .font(.caption2).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let notice = library.notice {
+                Text(notice).font(.caption2).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if library.servers.count > 1 {
                 Menu("Server: \(library.serverName ?? "choose")") {

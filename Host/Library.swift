@@ -12,6 +12,7 @@ final class NextUpLibrary: ObservableObject {
         case web, app
         var id: String { rawValue }
         var label: String { self == .web ? "Plex Web" : "Plex app" }
+        static var `default`: OpenTarget { PlexApp.location == nil ? .web : .app }
     }
 
     @Published private(set) var signedIn = false
@@ -24,12 +25,13 @@ final class NextUpLibrary: ObservableObject {
     @Published private(set) var lastError: String?
     @Published private(set) var refreshing = false
     @Published private(set) var lastUpdated: Date?
+    @Published private(set) var notice: String?
 
     // Sign-in state
     @Published private(set) var pinCode: String?
     @Published private(set) var signInStatus: String?
 
-    @Published var openTarget: OpenTarget = OpenTarget(rawValue: UserDefaults.standard.string(forKey: "openTarget") ?? "") ?? .web {
+    @Published var openTarget: OpenTarget = OpenTarget(rawValue: UserDefaults.standard.string(forKey: "openTarget") ?? "") ?? .default {
         didSet { UserDefaults.standard.set(openTarget.rawValue, forKey: "openTarget") }
     }
 
@@ -324,11 +326,28 @@ final class NextUpLibrary: ObservableObject {
     // MARK: Opening items
 
     func open(id: String) {
-        if openTarget == .app, let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "tv.plex.desktop") {
-            // The Plex app has no link format for a single title, so this opens the app itself.
-            NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration())
+        guard openTarget == .app, let server = machineID, !server.isEmpty else {
+            openInWeb(id: id)
             return
         }
+        Task {
+            switch await PlexApp.open(machineID: server, ratingKey: id) {
+            case .opened:
+                notice = nil
+            case .busy:
+                notice = "Plex is playing something, so that opened in Plex Web instead."
+                openInWeb(id: id)
+            case .notInstalled:
+                notice = "The Plex app isn't installed, so that opened in Plex Web."
+                openInWeb(id: id)
+            case .failed:
+                notice = "Couldn't restart the Plex app on that title, so it opened in Plex Web."
+                openInWeb(id: id)
+            }
+        }
+    }
+
+    private func openInWeb(id: String) {
         let key = ("/library/metadata/" + id).addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
         let server = machineID ?? ""
         let link = server.isEmpty
