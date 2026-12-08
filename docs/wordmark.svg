@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160" role="img" aria-label="NextUp">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12111F"/>
+      <stop offset="1" stop-color="#2A2150"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B6CFF"/>
+      <stop offset="1" stop-color="#3DDCB4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="160" rx="24" fill="url(#bg)"/>
+  <rect x="74" y="38" width="56" height="70" rx="10" fill="#8B6CFF" fill-opacity="0.55"/>
+  <rect x="50" y="52" width="56" height="70" rx="10" fill="url(#card)"/>
+  <polygon points="71,74 71,100 92,87" fill="#FFFFFF"/>
+  <text x="160" y="104" font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', 'Arial Rounded MT Bold', sans-serif"
+        font-size="64" font-weight="800"><tspan fill="#DCD9F2">Next</tspan><tspan fill="#3DDCB4">Up</tspan></text>
+</svg>
